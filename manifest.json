@@ -1,0 +1,26 @@
+{
+  "name": "AI HMADA Tech — البرنامج الفني الشامل",
+  "short_name": "HMADA Tech",
+  "description": "مرجع وحاسبات التبريد والتكييف والغسالات وضغوط الفريون — يعمل بدون إنترنت",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

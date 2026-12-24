@@ -69,6 +69,13 @@
   <meta name="apple-mobile-web-app-title" content="AI HMADA Tech" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='64' y='74' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Crect x='8' y='8' width='112' height='112' rx='22' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='64' y='74' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='%23f59e0b' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HMADA Tech" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -1268,7 +1275,7 @@
       const el = document.getElementById('toast');
       el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>${msg}</span>`;
       el.classList.remove('hidden');
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
       clearTimeout(window.__toastT);
       window.__toastT = setTimeout(() => el.classList.add('hidden'), 2600);
     }
@@ -1308,7 +1315,7 @@
       if (tab === 'coldroom') {
         calcColdRoom();
       }
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     function switchWasherSub(sub) {
@@ -1318,7 +1325,7 @@
       document.querySelectorAll('.sub-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.sub === sub);
       });
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     // ====== INIT COMPRESSOR FILTERS ======
@@ -1469,7 +1476,7 @@
       document.getElementById('compPageNum').textContent = `${compPage} / ${totalPages}`;
       document.getElementById('compPrevBtn').disabled = compPage <= 1;
       document.getElementById('compNextBtn').disabled = compPage >= totalPages;
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     function changeCompPage(delta) {
@@ -1923,7 +1930,7 @@
           </div>
           <p class="text-xs text-slate-300 leading-relaxed">${esc(b.notes)}</p>
         </div>`).join('');
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     let activeErrType = 'ALL';
@@ -2277,7 +2284,7 @@
           <p class="text-xs text-slate-300 bg-slate-900/75 rounded-lg p-2.5 border border-slate-800 leading-relaxed"><span class="text-emerald-400 font-bold">طريقة الحل والإصلاح:</span> ${esc(e.fix)}</p>
         </div>`;
       }).join('');
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     function initPressures() {
@@ -2505,7 +2512,7 @@
       document.getElementById('camCaptureBtn').classList.add('hidden');
       document.getElementById('camOcrBtn').classList.add('hidden');
       document.getElementById('cameraModal').classList.remove('hidden');
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     function closeCameraScanner() {
@@ -3051,7 +3058,7 @@
     function openInstallModal() {
       const m = document.getElementById('installModal');
       if (m) m.classList.remove('hidden');
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     }
 
     function closeInstallModal() {
@@ -3188,7 +3195,7 @@
       initTestMode();
       initCapConverter();
       initPcbIcs();
-      lucide.createIcons();
+      (window.lucide && window.lucide.createIcons());
     });
   </script>
   <!-- Spare Parts Store Link Modal -->
@@ -3302,5 +3309,43 @@
     </div>
   </div>
 
+
+  <div id="offlineBadge" style="position:fixed;bottom:14px;left:14px;z-index:9999;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid rgba(56,189,248,.45);background:rgba(11,17,32,.92);color:#7dd3fc;box-shadow:0 4px 16px rgba(0,0,0,.35);display:none;direction:rtl;font-family:system-ui,sans-serif;"></div>
+  <script>
+    (function(){
+      var badge = document.getElementById("offlineBadge");
+      function showBadge(text, color, border, persist){
+        if (!badge) return;
+        badge.textContent = text;
+        badge.style.color = color || "#7dd3fc";
+        badge.style.borderColor = border || "rgba(56,189,248,.45)";
+        badge.style.display = "block";
+        clearTimeout(window.__obTimer);
+        if (!persist) window.__obTimer = setTimeout(function(){ badge.style.display = "none"; }, 4000);
+      }
+      function updateNet(){
+        if (!navigator.onLine) {
+          showBadge("⚡ وضع أوفلاين (شغال بدون نت)", "#fbbf24", "rgba(245,158,11,.55)", true);
+        } else {
+          badge.style.display = "none";
+        }
+      }
+      window.addEventListener("offline", updateNet);
+      window.addEventListener("online", function(){ showBadge("🌐 رجع الاتصال بالإنترنت", "#6ee7b7", "rgba(16,185,129,.5)", false); });
+      updateNet();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function(){
+          navigator.serviceWorker.register("./sw.js", { scope: "./" })
+            .then(function(reg){
+              if (reg.active && navigator.onLine) {
+                showBadge("✅ جاهز للعمل بدون إنترنت", "#6ee7b7", "rgba(16,185,129,.5)", false);
+              }
+            })
+            .catch(function(){});
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
